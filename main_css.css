@@ -1,0 +1,449 @@
+/* ============================================
+   STASIS DARK THEME - stasis.hackclub.com
+   Overrides the paper/parchment beige theme
+   with a dark charcoal terminal aesthetic.
+   ============================================ */
+
+/* Detect if we're on the already-dark starter-projects page.
+   If the body has a very dark background, skip most overrides. */
+body[data-theme-dark-detected] {
+    /* Minimal adjustments only */
+}
+
+/* Skip dark theme on Pathfinder guide pages (they have their own dark maroon theme) */
+body:has(.treasure-map),
+html:has(path .treasure-map) {
+    /* Pathfinder has its own dark theme - leave it alone */
+}
+
+/* Check if starter projects page (dark) - detect by the rust/orange nav */
+header:has(a[href*="starter-projects"][aria-current]) {
+    /* Starter projects page detected - apply lighter dark mode */
+}
+
+/* ============ ROOT COLOR OVERRIDES ============ */
+:root {
+    /* Hack Club CSS variables */
+    --black: #1a1a1a !important;
+    --smoke: #2d2d2d !important;
+    --snow: #252523 !important;
+    --white: #1c1917 !important;
+    --muted: #9ca3af !important;
+    --slate: #4b5563 !important;
+
+    /* Stasis-specific colors */
+    --stasis-bg: #1c1917 !important;
+    --stasis-card: #252523 !important;
+    --stasis-accent: #fb923c !important;
+    --stasis-text: #e5e5e5 !important;
+    --stasis-text-muted: #9ca3af !important;
+    --stasis-border: #3d3530 !important;
+    --stasis-success: #34d399 !important;
+    --stasis-button-bg: #f97316 !important;
+    --stasis-button-hover: #fb923c !important;
+
+    /* Next.js default */
+    --nextjs-background: #1c1917 !important;
+    --nextjs-foreground: #e5e5e5 !important;
+}
+
+/* ============ GLOBAL PAGE BACKGROUND ============ */
+body,
+html,
+#__next,
+[data-theme] {
+    background-color: var(--stasis-bg) !important;
+    color: var(--stasis-text) !important;
+}
+
+/* ============ NAVIGATION BAR ============ */
+nav,
+header nav {
+    background-color: #292524 !important;
+    border-bottom: 1px solid var(--stasis-border) !important;
+}
+
+nav a,
+header nav a {
+    color: var(--stasis-text-muted) !important;
+    transition: color 0.2s ease !important;
+}
+
+nav a:hover,
+header nav a:hover {
+    color: var(--stasis-accent) !important;
+}
+
+nav a[aria-current="true"],
+nav a[aria-current="page"],
+nav .active,
+header nav a.active {
+    color: var(--stasis-accent) !important;
+    border-bottom-color: var(--stasis-accent) !important;
+}
+
+/* Stasis logo area */
+nav .logo,
+nav img[alt="Stasis"],
+nav img[src*="stasis"] {
+    filter: brightness(1.2) !important;
+}
+
+/* User avatar/name in nav */
+nav [aria-label*="user"],
+nav .user-menu,
+nav button[aria-label*="menu"] {
+    color: var(--stasis-text) !important;
+}
+
+nav button[aria-label*="menu"]:hover {
+    background-color: #374151 !important;
+}
+
+/* ============ MAIN PAGE BACKGROUND ============ */
+main,
+main section,
+[role="main"] {
+    background-color: var(--stasis-bg) !important;
+}
+
+/* ============ CARD / PANEL BACKGROUNDS ============ */
+div[style*="background"],
+.bg-white,
+.bg-snow,
+.bg-smoke,
+.bg-elevated,
+.bg-sheet,
+.card,
+[class*="bg-["][class*="white"],
+[class*="bg-["][class*="snow"],
+[class*="bg-["][class*="smoke"] {
+    background-color: var(--stasis-card) !important;
+}
+
+/* Specifically target the progress bar card, journal entries, upcoming events */
+div[style*="background-color: rgb(249, 245, 240)"],
+div[style*="background-color: rgb(255, 253, 248)"],
+div[style*="background-color: rgb(245, 240, 233)"] {
+    background-color: var(--stasis-card) !important;
+}
+
+/* ============ PROGRESS BAR ============ */
+progress,
+[role="progressbar"],
+progress[value] {
+    background-color: #3d3530 !important;
+}
+
+progress::-webkit-progress-bar,
+[role="progressbar"]::-webkit-progress-bar {
+    background-color: #3d3530 !important;
+}
+
+progress::-webkit-progress-value,
+[role="progressbar"]::-webkit-progress-value {
+    background-color: var(--stasis-accent) !important;
+}
+
+progress::-moz-progress-bar,
+[role="progressbar"]::-moz-progress-bar {
+    background-color: var(--stasis-accent) !important;
+}
+
+/* ============ TEXT HEADINGS ============ */
+h1, h2, h3, h4, h5, h6,
+.heading,
+[class*="text-["][class*="orange"],
+[style*="color: rgb(249, 115, 22)"],
+[style*="color: rgb(217, 119, 6)"] {
+    color: var(--stasis-accent) !important;
+}
+
+/* ============ PRIMARY TEXT ============ */
+p,
+.text-black,
+[class*="text-["][class*="black"],
+[style*="color: rgb(31, 31, 31)"] {
+    color: var(--stasis-text) !important;
+}
+
+/* ============ SECONDARY / MUTED TEXT ============ */
+.text-muted,
+.text-slate,
+.text-gray,
+.text-smaller,
+.text-sm,
+[style*="color: rgb(112, 104, 95)"],
+[style*="color: rgb(128, 128, 128)"] {
+    color: var(--stasis-text-muted) !important;
+}
+
+/* ============ LINKS ============ */
+a {
+    color: var(--stasis-accent) !important;
+    text-decoration: underline !important;
+    text-decoration-color: var(--stasis-accent) !important;
+}
+
+a:hover {
+    color: var(--stasis-button-hover) !important;
+}
+
+/* ============ BUTTONS ============ */
+button,
+.btn,
+.button,
+[type="button"],
+[type="submit"],
+[type="reset"],
+.bg-orange-500,
+[class*="bg-["][class*="f97316"] {
+    background-color: var(--stasis-button-bg) !important;
+    color: #ffffff !important;
+    border: none !important;
+    transition: background-color 0.2s ease !important;
+}
+
+button:hover,
+.btn:hover,
+.button:hover,
+[type="button"]:hover,
+[type="submit"]:hover,
+[type="reset"]:hover,
+.bg-orange-500:hover,
+[class*="bg-["][class*="f97316"]:hover {
+                      background-color: var(--stasis-button-hover) !important;
+                  }
+
+button:disabled,
+.btn:disabled,
+button[disabled] {
+    background-color: #4b5563 !important;
+    color: #9ca3af !important;
+    cursor: not-allowed !important;
+}
+
+/* Specific buttons */
+button[data-testid*="new-project"],
+button[aria-label*="new project" i],
+button[aria-label*="timelapse" i],
+button[aria-label*="guide" i],
+button[aria-label*="switch event" i],
+button[aria-label*="sign out" i] {
+    background-color: var(--stasis-button-bg) !important;
+    color: #ffffff !important;
+}
+
+/* ============ SEARCH INPUT ============ */
+input[type="text"],
+input[type="search"],
+input[type="email"],
+input[type="password"],
+textarea,
+input,
+[class*="bg-["][class*="smoke"],
+[class*="bg-["][class*="snow"],
+.bg-smoke,
+.bg-snow {
+    background-color: #252523 !important;
+    color: var(--stasis-text) !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--stasis-text-muted) !important;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--stasis-accent) !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.3) !important;
+}
+
+/* ============ USER DROPDOWN MENU ============ */
+[role="menu"],
+.bg-white[role="menu"],
+div[style*="background-color: rgb(249, 245, 240)"][role="menu"] {
+    background-color: #292524 !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+[role="menu"] a,
+[role="menu"] button,
+[role="menu"] [role="menuitem"] {
+    color: var(--stasis-text) !important;
+    transition: background-color 0.2s ease !important;
+}
+
+[role="menu"] a:hover,
+[role="menu"] button:hover,
+[role="menu"] [role="menuitem"]:hover {
+    background-color: #374151 !important;
+    color: var(--stasis-accent) !important;
+}
+
+/* ============ PROJECT CARDS ON DASHBOARD ============ */
+a[href*="/dashboard/projects"],
+a[href*="/projects/"] {
+    background-color: var(--stasis-card) !important;
+    border: 1px solid var(--stasis-border) !important;
+    transition: box-shadow 0.2s ease !important;
+}
+
+a[href*="/dashboard/projects"]:hover,
+a[href*="/projects/"]:hover {
+    box-shadow: 0 4px 12px rgba(249, 115, 22, 0.2) !important;
+    border-color: var(--stasis-accent) !important;
+}
+
+/* Draft badge */
+[style*="DRAFT"],
+[class*="bg-["][class*="orange"].text-xs,
+.text-xs[aria-label*="draft" i] {
+                      color: var(--stasis-accent) !important;
+                  }
+
+/* ============ JOURNAL ENTRIES ============ */
+[aria-label*="journal"],
+[aria-label*="entry"],
+[aria-label*="recent journal" i] {
+    background-color: var(--stasis-card) !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+/* ============ UPCOMING EVENTS SECTION ============ */
+[aria-label*="upcoming events" i],
+[aria-label*="event"] {
+    background-color: var(--stasis-card) !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+/* Individual event cards */
+div[aria-label*="Help"],
+div[aria-label*="PCB"],
+div[aria-label*="Weekend"],
+div[aria-label*="Saturday"],
+div[aria-label*="Demos"],
+div[aria-label*="Weekly"],
+div[aria-label*="Build"] {
+    background-color: #292524 !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+/* Event time badge (In 7h, In 1d, etc.) */
+span[aria-label*="in " i],
+[style*="In "][style*="badge"] {
+    background-color: var(--stasis-accent) !important;
+    color: #1a1a1a !important;
+}
+
+/* ============ DISCOVER PAGE ============ */
+/* Search bar on Discover */
+input[placeholder*="Search projects"],
+input[placeholder*="Search"] {
+    background-color: #252523 !important;
+    color: var(--stasis-text) !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+input[placeholder*="Search"]::placeholder {
+    color: var(--stasis-text-muted) !important;
+}
+
+/* Project cards on Discover */
+a[href*="/dashboard/discover"] + div,
+[role="grid"] a,
+[role="list"] > a {
+    background-color: var(--stasis-card) !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+/* ============ SHOP PAGE ============ */
+[aria-label*="Bits"],
+[aria-label*="shop"],
+[aria-label*="your bits balance" i] {
+    background-color: var(--stasis-card) !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+/* Shop items */
+[aria-label*="Event Invite"],
+[aria-label*="Open Sauce"],
+[aria-label*="Flight"],
+div[aria-label*="stasis event invite" i],
+div[aria-label*="open sauce ticket" i],
+div[aria-label*="flight stipend" i] {
+    background-color: #292524 !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+/* ============ GUIDELINES & FAQ PAGE ============ */
+[aria-label*="guidelines" i],
+[aria-label*="faq" i],
+[aria-label*="guidelines"],
+[aria-label*="faq"] {
+    background-color: var(--stasis-card) !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+/* ============ SETTINGS PAGE ============ */
+[aria-label*="account" i],
+[aria-label*="hackatime" i],
+[aria-label*="session" i] {
+    background-color: var(--stasis-card) !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+/* Sign Out button - make it red-ish for warning */
+button[aria-label*="sign out" i],
+button[data-testid*="sign-out"] {
+    background-color: #dc2626 !important;
+}
+
+button[aria-label*="sign out" i]:hover,
+button[data-testid*="sign-out"]:hover {
+    background-color: #ef4444 !important;
+}
+
+/* ============ PROJECT PAGE - Progress Tracker ============ */
+/* Step boxes (1-6) */
+div[aria-label*="draft" i],
+div[aria-label*="design review" i],
+div[aria-label*="design approved" i],
+div[aria-label*="build draft" i],
+div[aria-label*="build review" i],
+div[aria-label*="finished" i],
+[aria-label*="step"] {
+    background-color: #252523 !important;
+    color: var(--stasis-text) !important;
+    border: 2px solid var(--stasis-border) !important;
+}
+
+/* Active/current step */
+[aria-current="step"],
+[aria-label*="current step"] {
+    border-color: var(--stasis-accent) !important;
+    color: var(--stasis-accent) !important;
+}
+
+/* ============ BADGES SECTION ============ */
+[aria-label*="badge"],
+[aria-label*="badges" i] {
+    background-color: var(--stasis-card) !important;
+    border: 1px solid var(--stasis-border) !important;
+}
+
+/* Badge icons */
+svg[aria-label*="badge"],
+[role="img"][aria-label*="badge"] {
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.3)) !important;
+}
+
+/* ============ REQUIREMENTS CHECKLIST ============ */
+[aria-label*="design stage requirements" i],
+[aria-label*="build stage requirements" i] {
+    background-color: var(--stasis-card) !important;
+    border: 1px solid var(--stasis-border) !important;
+}
